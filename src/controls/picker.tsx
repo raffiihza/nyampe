@@ -7,7 +7,7 @@ const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toL
 
 /**
  * A list to pick one thing from. On a computer it opens under its button, on a phone it slides up from the bottom.
- * Keys: arrows, Home, End, Enter and Escape. Long lists get a search box, short ones jump to the letter you type.
+ * Keys: arrows, Home, End, Enter, Space and Escape. Long lists get a search box, short ones jump to the letter you type.
  */
 export function Picker({ title, options, value, onChange, placeholder = "Choose", search = false, invalid, describedBy, hideTitle = false }: {
   title: string; options: Option[]; value: string; onChange: (value: string) => void;
@@ -57,10 +57,11 @@ export function Picker({ title, options, value, onChange, placeholder = "Choose"
   useEffect(() => { if (open) list.current?.children[at]?.scrollIntoView?.({ block: "nearest" }); }, [open, at]);
 
   function press(event: KeyboardEvent) {
+    if ((event.target as Element).closest("button") && /^(Enter| )$/.test(event.key)) return; // That is the Close button.
     const last = shown.length - 1;
     const next = { ArrowDown: Math.min(last, at + 1), ArrowUp: Math.max(0, at - 1), Home: 0, End: last }[event.key];
     if (next !== undefined && !(event.target === box.current && /Home|End/.test(event.key))) { event.preventDefault(); setAt(next); }
-    else if (event.key === "Enter") { event.preventDefault(); choose(shown[at]); }
+    else if (event.key === "Enter" || (event.key === " " && event.target !== box.current)) { event.preventDefault(); choose(shown[at]); }
     else if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); }
     else if (event.key === "Tab") close();
     else if (!search && event.key.length === 1) {

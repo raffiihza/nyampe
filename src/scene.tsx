@@ -33,7 +33,7 @@ export function Crossing() {
           <path d="M218 54l6-14h28l6 14z" fill="#cd8762" /><rect x="228" y="104" width="20" height="30" rx="3" fill="#2b6b6e" /><rect x="206" y="102" width="12" height="14" rx="2" fill="#a8cfca" /><rect x="260" y="102" width="12" height="14" rx="2" fill="#a8cfca" />
           <path d="M168 132c4-30 2-52-8-76" stroke="#b28a6c" strokeWidth="6" strokeLinecap="round" fill="none" />
           <path d="M160 56c-16-14-34-12-44 2 16-4 28-4 44-2zM160 56c-6-20-22-28-38-22 16 4 28 10 38 22zM160 56c4-20 20-28 36-20-16 2-26 8-36 20zM160 56c16-10 32-6 40 8-14-6-26-8-40-8zM160 56c-14 0-24 10-26 24 8-12 16-18 26-24z" fill="#5f9a86" />
-          <g className="landed"><circle cx="110" cy="142" r="19" fill="#fff" /><path d="m101 142 6.5 6.5 13-13" fill="none" stroke="#2f7a5b" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></g>
+          <g className="landed"><circle cx="110" cy="142" r="19" fill="#fff" /><path d="m101 142 6.5 6.5 13-13" fill="none" stroke="#2a7253" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></g>
         </svg>
         <div className="lane"><div className="boat"><Boat /></div><i className="drop one" /><i className="drop two" /></div>
         <svg className="swell front" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 16c50 12 100 12 150 0s100-12 150 0 100 12 150 0 100-12 150 0 100 12 150 0 100-12 150 0 100 12 150 0 100-12 150 0v24H0z" fill="#8bbdb9" /></svg>

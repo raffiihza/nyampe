@@ -178,6 +178,14 @@ it("works with the keyboard alone: sliders and lists", async () => {
   await user.keyboard("{Enter}{ArrowUp}{Escape}");
   expect(screen.queryByRole("listbox")).toBeNull();
   expect(screen.getByRole("button", { name: "Cashed out through Kraken" })).toBe(document.activeElement);
+
+  // On a phone the sheet has a Close button. Pressing it must not pick the highlighted answer.
+  await user.keyboard("{Enter}{ArrowUp}");
+  screen.getByRole("button", { name: "Close" }).focus();
+  await user.keyboard("{Enter}");
+  expect(screen.getByRole("button", { name: "Cashed out through Kraken" })).toBe(document.activeElement);
+  await user.keyboard("{Enter}p ");
+  expect(screen.getByRole("button", { name: /^Cashed out through P/ })).toBe(document.activeElement);
 });
 
 it("points to each missing answer", async () => {
