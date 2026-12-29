@@ -75,7 +75,7 @@ npm run test:live-gate  # reads VeilPass's gate from Stellar Testnet, needs the 
 
 ## Put it online
 
-[docs/DEPLOY.md](docs/DEPLOY.md): push to GitHub, connect the repository in Cloudflare, done. It also has the switch to Mainnet.
+[docs/DEPLOY.md](docs/DEPLOY.md) has two ways: let GitHub deploy after the tests pass (two repository secrets), or connect the repository in Cloudflare. It also has the switch to Mainnet.
 
 ## What it doesn't do
 

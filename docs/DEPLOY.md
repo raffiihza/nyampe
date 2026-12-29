@@ -1,16 +1,47 @@
 # Put Nyampe online
 
-Cloudflare can build and publish the app straight from GitHub. You don't need an API key or any secret.
+There are two ways. Use one of them, not both, or every push deploys twice.
 
-## First time
+- **A: GitHub deploys.** The workflow in this repository runs the tests and then deploys. It needs two repository secrets, and it works with any Cloudflare account.
+- **B: Cloudflare deploys.** You connect the repository in Cloudflare and need no secrets. Cloudflare says that [a GitHub account should only point to one Cloudflare account](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/), so take A if yours is already connected to another one.
 
-1. Push this folder to a GitHub repository.
-2. In the Cloudflare dashboard, open **Workers & Pages**, press **Create application** and choose **GitHub**.
-3. Pick the repository. Keep the name **nyampe**: it has to match `name` in `wrangler.jsonc`.
-4. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
-5. Press **Save and Deploy**. The app is then at `https://nyampe.<your-subdomain>.workers.dev`.
+## A: GitHub deploys
 
-From then on, every push to the main branch updates the live app. The databases are created by the first deploy.
+Never put the token in a file, an issue or a chat. It belongs only in the secret.
+
+**In Cloudflare**
+
+1. Open **Workers & Pages**. A new account needs a workers.dev name first: see **Your subdomain** there, and press **Change** to choose it. It becomes part of the app's address.
+2. On the same page, under **Account Details**, copy the **Account ID**.
+3. Go to **Manage account** > **Settings** > **Access management** > **Account API tokens** and press **Create token**.
+4. Give it a name, such as `nyampe deploy`. Choose **Start from scratch**, then **Entire Account**, and add only **Workers Scripts** with **Edit**. The databases (Durable Objects) need no permission of their own.
+5. Create the token and copy it. Cloudflare shows it once.
+
+**In this repository on GitHub**
+
+6. Open **Settings** > **Secrets and variables** > **Actions** and press **New repository secret**. Add these two:
+
+   | Name | Secret |
+   | --- | --- |
+   | `CLOUDFLARE_ACCOUNT_ID` | the account ID |
+   | `CLOUDFLARE_API_TOKEN` | the token |
+
+7. Open **Actions** > **Test and deploy** and press **Run workflow**. When it's done, the run's page shows the app's address.
+
+Until both secrets are there, the workflow only runs the tests and says "Not online yet". If the token or the account ID is wrong, it says which one to check.
+
+If the deploy itself fails with a permission error, make the token again from Cloudflare's ready-made template **Edit Cloudflare Workers**. It allows more than this app needs. After the first deploy you can limit a token to the Worker `nyampe` only.
+
+## B: Cloudflare deploys
+
+1. In the Cloudflare dashboard, open **Workers & Pages**, press **Create application** and choose **GitHub**.
+2. Pick the repository. Keep the name **nyampe**: it has to match `name` in `wrangler.jsonc`.
+3. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
+4. Press **Save and Deploy**.
+
+## Either way
+
+The app is then at `https://nyampe.<your-subdomain>.workers.dev`. From then on, every push to the main branch updates the live app. The databases are created by the first deploy.
 
 **Choose the final web address before you collect real reports.** VeilPass IDs belong to one address. On a new address everyone gets a new ID and can't find their old reports, except with the code.
 

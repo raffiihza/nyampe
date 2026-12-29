@@ -1,0 +1,61 @@
+name: Test and deploy
+
+on:
+  push:
+  pull_request:
+  # Adds the "Run workflow" button on the Actions page.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:genuine
+      # Testnet is sometimes down or reset, and that says nothing about this code.
+      - run: npm run test:live-gate
+        continue-on-error: true
+
+  # Puts the main branch online, but only after the tests above passed. See docs/DEPLOY.md.
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: deploy
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      # Without the two secrets this ends here, without an error. They go only to this step and to Deploy.
+      - name: Check the Cloudflare settings
+        id: cloudflare
+        run: node scripts/check-cloudflare.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - run: npm ci
+        if: steps.cloudflare.outputs.ready == 'yes'
+      - run: npm run build
+        if: steps.cloudflare.outputs.ready == 'yes'
+      - name: Deploy
+        if: steps.cloudflare.outputs.ready == 'yes'
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+      - name: Show the address
+        if: steps.cloudflare.outputs.ready == 'yes'
+        run: echo "Nyampe is online at $ADDRESS (a new address can take a few minutes to work)." | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          ADDRESS: ${{ steps.cloudflare.outputs.address }}
