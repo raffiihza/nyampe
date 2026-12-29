@@ -39,9 +39,9 @@ export function Crossing() {
         <svg className="swell front" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 16c50 12 100 12 150 0s100-12 150 0 100 12 150 0 100-12 150 0 100 12 150 0 100-12 150 0 100 12 150 0 100-12 150 0v24H0z" fill="#8bbdb9" /></svg>
       </div>
       <dl className="journey">
-        <div><dt>Somebody sends</dt><dd>100 USDC</dd></div>
+        <div><dt>Say you send</dt><dd>100 USDC</dd></div>
         <div><dt>Lost on the way</dt><dd>2.5%</dd></div>
-        <div><dt>It arrives</dt><dd>the same day</dd></div>
+        <div><dt>It arrives</dt><dd>same day</dd></div>
       </dl>
       <button type="button" className="round pause" aria-label={paused ? "Play the picture" : "Pause the picture"} onClick={() => setPaused(!paused)}><Icon name={paused ? "play" : "pause"} size={20} /></button>
     </div>

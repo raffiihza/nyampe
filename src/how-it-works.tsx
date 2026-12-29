@@ -24,21 +24,27 @@ export function HowItWorks() {
   const [at, setAt] = useState(0);
   const step = STEPS[at]!;
   return (
-    <div className="how">
+    <div className="how-page">
       <div className="how-head">
         <h1>How the login works</h1>
         <p>On Stellar, an address is like a bank statement on a notice board. Whoever knows yours can see what you hold, what you were paid and when. If you had to post here with your address, one honest report would open all of that. So Nyampe asks a different question: do you use Stellar at all?</p>
       </div>
 
       <div className="walk">
-        <div className="stage" aria-hidden="true">
-          <div className="actors">
-            {([["veilpass", "shield", "VeilPass"], ["you", "ewallet", "Your browser"], ["nyampe", "board", "Nyampe"]] as const).map(([name, icon, title]) => (
-              <span key={name} data-on={step.from === name || step.to === name || undefined}><i><Icon name={icon} size={30} /></i>{title}</span>
-            ))}
+        <div className="show">
+          <div className="stage" aria-hidden="true">
+            <div className="actors">
+              {([["veilpass", "shield", "VeilPass"], ["you", "ewallet", "Your browser"], ["nyampe", "board", "Nyampe"]] as const).map(([name, icon, title]) => (
+                <span key={name} data-on={step.from === name || step.to === name || undefined}><i><Icon name={icon} size={30} /></i>{title}</span>
+              ))}
+            </div>
+            <i className="line" />
+            <b key={at} className="parcel" style={vars({ "--from": SPOTS[step.from], "--to": SPOTS[step.to] })}>{step.carries}</b>
           </div>
-          <i className="line" />
-          <b key={at} className="parcel" style={vars({ "--from": SPOTS[step.from], "--to": SPOTS[step.to] })}>{step.carries}</b>
+          <div className="now">
+            <p aria-live="polite"><b>{at + 1} of {STEPS.length}</b> {step.who}</p>
+            <button type="button" className="button" onClick={() => setAt((at + 1) % STEPS.length)}>{at === STEPS.length - 1 ? "Start again" : "Next step"}<Icon name="arrow" size={20} /></button>
+          </div>
         </div>
         <ol className="steps">
           {STEPS.map(({ who, what }, index) => (
@@ -48,7 +54,6 @@ export function HowItWorks() {
             </li>
           ))}
         </ol>
-        <button type="button" className="button quiet next" onClick={() => setAt((at + 1) % STEPS.length)}>{at === STEPS.length - 1 ? "Start again" : "Show the next step"}<Icon name="arrow" size={20} /></button>
       </div>
 
       <section className="limits" aria-labelledby="limits-title">
