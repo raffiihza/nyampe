@@ -30,7 +30,7 @@ To log in for real you also need a wallet:
 
 1. Install the Varial or xBull browser extension on a computer and switch it to **Stellar Testnet**. Coins there are free play money.
 2. Get free test XLM for your address from [Friendbot](https://developers.stellar.org/docs/learn/fundamentals/networks#friendbot).
-3. On http://localhost:3000, open **Report** and press **Log in with VeilPass**. The first time, that window asks you to enroll: connect the wallet and sign a message. The message is not a payment.
+3. On http://localhost:3000, press **Log in with wallet** at the top of any page, then **Log in with VeilPass**. The first time, that window asks you to enroll: connect the wallet and sign a message. The message is not a payment.
 4. Back in the window, press **Continue**. It closes by itself and you're logged in.
 
 ## How it fits together
@@ -55,13 +55,18 @@ sequenceDiagram
 
 | Folder | What is in it |
 | --- | --- |
-| `src/` | The page: React and one CSS file |
+| `src/` | The pages: React and one CSS file |
+| `src/controls/` | The sliders, pickers, choice tiles, switches and text boxes |
 | `worker/` | The server: a Cloudflare Worker and two small databases (Durable Objects) |
 | `worker/proof/` | The proof check, and the key it checks against |
 | `shared/` | What a report may contain, and how the board is summed up. Both sides use it |
 | `test/` | The tests, with their own tiny Stellar and proof maker |
 
 Good files to read first: `shared/report.ts`, then `worker/login-desk.ts`.
+
+## The interface
+
+Everything you slide, pick or type into is made for this app, with no component library. The sliders, tiles, switches and text boxes are real browser inputs underneath, so the keyboard, touch and screen readers work as people expect. The country picker is built by hand: it opens as a list on a computer and as a sheet on a phone, and you can search it or use the arrow keys. The moving picture on the front page has a pause button, and everything stands still for people who asked their device for less motion.
 
 ## Tests
 
