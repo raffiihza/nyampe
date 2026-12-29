@@ -66,12 +66,14 @@ export function LoginDialog({ open, config, onClose, onDone }: { open: boolean; 
     if (!open) box.close?.();
     else if (box.showModal) box.showModal();
     else box.setAttribute("open", "");
+    // Otherwise the browser starts on the close button.
+    if (open) box.querySelector("h2")?.focus();
   }, [open]);
   return (
     <dialog ref={dialog} className="window" aria-labelledby="login-title" onClose={onClose} onClick={(event) => { if (event.target === dialog.current) onClose(); }}>
       {open && (
         <div className="inside">
-          <div className="window-head"><h2 id="login-title">Log in with your Stellar wallet</h2><button type="button" className="round" aria-label="Close" onClick={onClose}><Icon name="failed" /></button></div>
+          <div className="window-head"><h2 id="login-title" tabIndex={-1}>Log in with your Stellar wallet</h2><button type="button" className="round" aria-label="Close" onClick={onClose}><Icon name="failed" /></button></div>
           <LoginPanel config={config} onDone={onDone} />
         </div>
       )}

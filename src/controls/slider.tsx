@@ -30,7 +30,8 @@ export function StopSlider<Key extends string>({ title, stops, value, onChange, 
   };
 
   return (
-    <div className="slider stops" style={vars({ "--count": keys.length })}>
+    <div className="slider stops">
+      <span className="now" data-set={index >= 0 || undefined} aria-hidden="true">{index < 0 ? "Slide or tap" : stops[keys[index]!]}</span>
       <Rail at={Math.max(index, 0) / (keys.length - 1)} set={index >= 0}>
         <span className="dots" aria-hidden="true">{keys.map((key, at) => <i key={key} data-past={at <= index || undefined} />)}</span>
         <input
@@ -52,7 +53,7 @@ const toPercent = (place: number, max: number) => Math.round((place / FULL) ** 2
 
 /**
  * A percentage in steps of 0.5. Most cash-outs cost a few percent, so the low end gets most of the room: 0 to 10%
- * takes almost half of the slider. The buttons beside it move one step at a time.
+ * takes almost half of the slider. The buttons above it move one step at a time.
  */
 export function PercentSlider({ title, max, value, onChange, invalid, describedBy }: { title: string; max: number; value: number | null; onChange: (value: number) => void; invalid?: boolean; describedBy?: string }) {
   const dragging = useRef(false);
@@ -74,21 +75,22 @@ export function PercentSlider({ title, max, value, onChange, invalid, describedB
 
   return (
     <div className="slider percent">
-      <button type="button" className="step" aria-label="Half a percent less" disabled={now === 0} onClick={() => set(now - 0.5)}><Icon name="minus" /></button>
-      <div>
-        <Rail at={toPlace(now, max) / FULL} set={value !== null} bubble={value === null ? "Drag me" : `${value}%`}>
-          <input
-            type="range" min={0} max={FULL} step={1} value={toPlace(now, max)}
-            aria-label={title} aria-valuetext={value === null ? "Not set yet" : `${value} percent`} aria-invalid={invalid || undefined} aria-describedby={describedBy}
-            onPointerDown={() => { dragging.current = true; }}
-            onPointerUp={() => { dragging.current = false; if (value === null) set(0); }}
-            onPointerCancel={() => { dragging.current = false; }}
-            onChange={(event) => move(Number(event.target.value))} onKeyDown={press}
-          />
-        </Rail>
-        <div className="marks" aria-hidden="true">{[0, 1, 5, 10, 25, max].map((mark) => <span key={mark} style={vars({ "--at": toPlace(mark, max) / FULL })}>{mark}%</span>)}</div>
+      <div className="readout">
+        <button type="button" className="step" aria-label="Half a percent less" disabled={now === 0} onClick={() => set(now - 0.5)}><Icon name="minus" /></button>
+        <span aria-hidden="true">{value === null ? <small>Slide, or tap plus</small> : <b key={value}>{value}%</b>}</span>
+        <button type="button" className="step" aria-label="Half a percent more" disabled={now === max} onClick={() => set(now + 0.5)}><Icon name="plus" /></button>
       </div>
-      <button type="button" className="step" aria-label="Half a percent more" disabled={now === max} onClick={() => set(now + 0.5)}><Icon name="plus" /></button>
+      <Rail at={toPlace(now, max) / FULL} set={value !== null}>
+        <input
+          type="range" min={0} max={FULL} step={1} value={toPlace(now, max)}
+          aria-label={title} aria-valuetext={value === null ? "Not set yet" : `${value} percent`} aria-invalid={invalid || undefined} aria-describedby={describedBy}
+          onPointerDown={() => { dragging.current = true; }}
+          onPointerUp={() => { dragging.current = false; if (value === null) set(0); }}
+          onPointerCancel={() => { dragging.current = false; }}
+          onChange={(event) => move(Number(event.target.value))} onKeyDown={press}
+        />
+      </Rail>
+      <div className="marks" aria-hidden="true">{[0, 1, 5, 10, 25, max].map((mark) => <span key={mark} style={vars({ "--at": toPlace(mark, max) / FULL })}>{mark}%</span>)}</div>
     </div>
   );
 }

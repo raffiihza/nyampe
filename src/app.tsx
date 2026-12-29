@@ -75,11 +75,11 @@ export function App({ api }: { api: Api }) {
         </nav>
         {session.authenticated
           ? <a className="account in" href="#mine"><i aria-hidden="true" />Logged in</a>
-          : <button type="button" className="account" onClick={logIn}><Icon name="wallet" />Log in<span className="wider"> with wallet</span></button>}
+          : <button type="button" className="account" onClick={logIn}><Icon name="wallet" /><span>Log in<span className="wider"> with wallet</span></span></button>}
       </header>
 
       <main key={view} className={view}>
-        {config?.network === "Testnet" && <p className="notice">A demo on Stellar Testnet, where coins are free play money.</p>}
+        {config?.network === "Testnet" && <p className="notice">Testnet demo. Coins here are free play money.</p>}
         {trouble && <p className="trouble" role="alert">{trouble}</p>}
         {view === "home" && <Home routes={routes} sample={sample} loggedIn={session.authenticated} onLogIn={logIn} />}
         {view === "board" && routes && <BoardView routes={isSample ? sample : routes} sample={isSample} />}
