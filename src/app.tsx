@@ -44,6 +44,9 @@ export function App({ api }: { api: Api }) {
   const sample = useMemo(() => sampleRoutes(Date.now()), []);
   const isSample = routes?.length === 0;
 
+  /** Forget the old board at once, or it would still say "nobody has reported yet" for a moment. */
+  const reloadBoard = () => { setRoutes(null); void loadBoard(); };
+
   const login = <LoginBox config={config} onDone={loadSession} />;
 
   return (
@@ -70,8 +73,8 @@ export function App({ api }: { api: Api }) {
         {trouble && <p className="trouble" role="alert">{trouble}</p>}
         {view === "board" && routes && <BoardView routes={isSample ? sample : routes} sample={isSample} />}
         {view === "board" && !routes && !trouble && <p role="status">Loading the board</p>}
-        {view === "report" && <ReportForm api={api} session={session} login={login} onAdded={loadBoard} onSessionEnded={loadSession} />}
-        {view === "mine" && <MyReports api={api} session={session} login={login} onChanged={loadBoard} onLoggedOut={loadSession} />}
+        {view === "report" && <ReportForm api={api} session={session} login={login} onAdded={reloadBoard} onSessionEnded={loadSession} />}
+        {view === "mine" && <MyReports api={api} session={session} login={login} onChanged={reloadBoard} onLoggedOut={loadSession} />}
         {view === "how" && <HowItWorks />}
       </main>
 

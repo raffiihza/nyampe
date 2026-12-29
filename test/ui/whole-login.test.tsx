@@ -14,7 +14,9 @@ afterAll(() => site?.stop());
  */
 it("logs in, posts a report and finds it on the board", async () => {
   const page = openPage(`${site.origin}/#report`);
-  const { render, screen, waitFor } = await import("@testing-library/react");
+  const { configure, render, screen, waitFor } = await import("@testing-library/react");
+  // The first answers of a Worker that just started can take a while on a busy computer.
+  configure({ asyncUtilTimeout: 20_000 });
   const { default: userEvent } = await import("@testing-library/user-event");
   const { api } = await import("../../src/api");
   const { App } = await import("../../src/app");
@@ -62,13 +64,14 @@ it("logs in, posts a report and finds it on the board", async () => {
 
   await waitFor(() => expect((screen.getByRole("button", { name: "Log in with VeilPass" }) as HTMLButtonElement).disabled).toBe(false));
   await user.click(screen.getByRole("button", { name: "Log in with VeilPass" }));
-  await user.click(await screen.findByRole("button", { name: "Post this report" }, { timeout: 20_000 }));
+  await user.click(await screen.findByRole("button", { name: "Post this report" }));
   await screen.findByText("Your report is on the board");
   expect(opened[0]!.origin).toBe(LOGIN_ORIGIN);
   expect(opened[0]!.searchParams.get("hostOrigin")).toBe(site.origin);
 
   await user.click(screen.getByRole("link", { name: "Board" }));
-  await waitFor(() => expect(screen.getByText("A person (P2P)")).toBeTruthy());
+  // "0 of 1" is only on the real board. The sample rows also have a "A person (P2P)".
+  await screen.findByText("0 of 1");
+  expect(screen.getByText("A person (P2P)")).toBeTruthy();
   expect(screen.queryByText("Sample data.")).toBeNull();
-  expect(screen.getByText("0 of 1")).toBeTruthy();
 });

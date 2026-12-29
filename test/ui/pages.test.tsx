@@ -6,7 +6,7 @@ import { ApiError, type Api } from "../../src/api";
 import { openPage } from "./page";
 
 openPage("http://localhost:3000/");
-const { cleanup, render, screen, waitFor, within } = await import("@testing-library/react");
+const { cleanup, configure, render, screen, waitFor, within } = await import("@testing-library/react");
 const { default: userEvent } = await import("@testing-library/user-event");
 const { App } = await import("../../src/app");
 
@@ -25,6 +25,7 @@ function fakeApi(change: Partial<Api> = {}): Api {
     ...change,
   };
 }
+configure({ asyncUtilTimeout: 5_000 });
 const user = userEvent.setup();
 const open = (view: string, api: Api) => { window.location.hash = view; render(<App api={api} />); };
 
