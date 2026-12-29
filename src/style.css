@@ -85,9 +85,11 @@ nav a[aria-current] { color: var(--teal-deep); background: var(--shallow); }
 .account:hover { background: var(--teal-deep); box-shadow: 0 6px 18px rgb(43 107 110 / 0.24); }
 .account.in { background: var(--good-pale); color: #1f5a42; animation: pop 0.5s var(--ease); }
 .account.in i { width: 10px; height: 10px; border-radius: 50%; background: var(--good); }
-.notice { max-width: none; padding: 7px var(--gutter); background: var(--sand); color: #5f3a22; font-size: 0.875rem; line-height: 1.4; text-align: center; }
+.notice { max-width: none; padding: 7px var(--gutter); background: var(--sand); color: #5f3a22; font-size: 0.875rem; line-height: 1.4; text-align: center; transition: background-color 0.3s; }
+.notice:not([data-ready]) { background: none; }
 
-main { display: block; }
+#root { display: flex; flex-direction: column; min-height: calc(100dvh - var(--tabs)); }
+main { display: block; flex: 1 0 auto; }
 main > :not(.notice, .home) { max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding: clamp(26px, 4.5vw, 56px) var(--gutter) clamp(48px, 7vw, 88px); animation: rise 0.45s var(--ease); }
 main > .trouble { margin-block: 20px; padding-block: 14px; }
 .loading { display: flex; align-items: center; gap: 12px; color: var(--soft); }

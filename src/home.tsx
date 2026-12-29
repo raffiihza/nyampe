@@ -3,13 +3,12 @@ import { useState } from "react";
 import type { RouteSummary } from "../shared/summary";
 import { PLACES } from "../shared/places";
 import { MIN_PASSES } from "../shared/summary";
-import { TIMES } from "../shared/report";
 import { Segments } from "./controls/choices";
 import { AmountSlider } from "./controls/slider";
 import { vars } from "./controls/style";
 import { Icon } from "./icons";
 import { Crossing } from "./scene";
-import { inside, toCountry } from "./words";
+import { toCountry, TOOK } from "./words";
 
 /** The front page. It answers: what is this, what do I get from it, and is it safe to take part? */
 export function Home({ routes, sample, loggedIn, onLogIn }: { routes: RouteSummary[] | null; sample: RouteSummary[]; loggedIn: boolean; onLogIn: () => void }) {
@@ -80,7 +79,7 @@ function Compare({ routes, sample }: { routes: RouteSummary[] | null; sample: Ro
             const cost = route.typicalCost!;
             return (
               <li key={`${route.place}:${route.country}`}>
-                <span className="way"><b>{PLACES[route.place]}</b><span>{toCountry(route.country)}{route.typicalTime && `, ${inside(TIMES[route.typicalTime])}`}</span></span>
+                <span className="way"><b>{PLACES[route.place]}</b><span>{toCountry(route.country)}{route.typicalTime && `, ${TOOK[route.typicalTime]}`}</span></span>
                 <span className="left"><b>about {dollars(amount * (1 - cost / 100))}</b><span>{cost}% lost</span></span>
                 <span className="flow" aria-hidden="true" style={vars({ "--lost": cost / 100 })}><i /><u /></span>
               </li>

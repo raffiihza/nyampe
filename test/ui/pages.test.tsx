@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 
 import { recentWeeks, type Report } from "../../shared/report";
-import type { RouteSummary } from "../../shared/summary";
+import { summarize, type RouteSummary } from "../../shared/summary";
 import { ApiError, type Api } from "../../src/api";
 import { openPage, pick } from "./page";
 
@@ -106,6 +106,13 @@ it("leaves out cost and time when the money didn't arrive", async () => {
   await screen.findByText("ABCD-EFGH-JKLM-NPQR");
   const { costPercent: _cost, time: _time, ...rest } = report as Extract<Report, { outcome: "arrived" }>;
   expect(add.mock.calls).toEqual([[{ ...rest, outcome: "failed", notes: [] }]]);
+});
+
+it("says in a whole sentence how long the money took", async () => {
+  const slow = { ...report, time: "longer" } as Report;
+  open("board", fakeApi({ board: async () => ({ routes: summarize([{ owner: "a", report }, { owner: "b", report: slow }]) }) }));
+  const told = (await screen.findAllByText("It arrived")).map((bold) => bold.parentElement!.textContent);
+  expect(told.sort()).toEqual(["It arrived after more than 3 days and cost 2.5%", "It arrived the same day and cost 2.5%"]);
 });
 
 it("keeps the answers when the login has ended meanwhile", async () => {

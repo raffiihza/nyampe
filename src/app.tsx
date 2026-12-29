@@ -79,7 +79,7 @@ export function App({ api }: { api: Api }) {
       </header>
 
       <main key={view} className={view}>
-        {config?.network === "Testnet" && <p className="notice">Testnet demo. Coins here are free play money.</p>}
+        {(!config || config.network === "Testnet") && <p className="notice" data-ready={config ? true : undefined}>{config ? "Testnet demo. Coins here are free play money." : "\u00a0"}</p>}
         {trouble && <p className="trouble" role="alert">{trouble}</p>}
         {view === "home" && <Home routes={routes} sample={sample} loggedIn={session.authenticated} onLogIn={logIn} />}
         {view === "board" && routes && <BoardView routes={isSample ? sample : routes} sample={isSample} />}

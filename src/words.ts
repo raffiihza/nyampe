@@ -1,5 +1,6 @@
 import { VeilPassError } from "@veilpass/sdk";
 
+import type { TIMES } from "../shared/report";
 import { ApiError } from "./api";
 
 /** What each error name means for the person who sees it, and what they can do. */
@@ -36,6 +37,14 @@ export function explain(error: unknown): string {
 
 /** For the middle of a sentence. It keeps the capitals in "ID papers". */
 export const inside = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+/** How long it took, as the end of "It arrived ...". */
+export const TOOK = {
+  minutes: "within 30 minutes",
+  sameDay: "the same day",
+  days: "in 1 to 3 days",
+  longer: "after more than 3 days",
+} satisfies Record<keyof typeof TIMES, string>;
 
 const names = new Intl.DisplayNames("en", { type: "region" });
 export const countryName = (code: string) => names.of(code) ?? code;

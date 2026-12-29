@@ -6,7 +6,7 @@ import { MIN_PASSES, type RouteSummary } from "../shared/summary";
 import { Picker } from "./controls/picker";
 import { vars } from "./controls/style";
 import { Icon } from "./icons";
-import { countryName, inside, toCountry, weekName } from "./words";
+import { countryName, inside, toCountry, TOOK, weekName } from "./words";
 
 const TIME_KEYS = Object.keys(TIMES) as (keyof typeof TIMES)[];
 
@@ -70,7 +70,7 @@ export function ReportText({ report }: { report: Report }) {
     <>
       <i className="badge" data-tone={report.outcome}><Icon name={report.outcome} size={18} /></i>
       <span className="told">
-        <span><b>{OUTCOMES[report.outcome]}</b>{report.outcome === "arrived" && <> {inside(TIMES[report.time])}, cost {report.costPercent}%</>}</span>
+        <span><b>{OUTCOMES[report.outcome]}</b>{report.outcome === "arrived" && <> {TOOK[report.time]} and cost {report.costPercent}%</>}</span>
         <span>{facts.join(", ")}</span>
       </span>
       <span className="week">{weekName(report.week)}</span>
