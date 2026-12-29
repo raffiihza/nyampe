@@ -34,8 +34,19 @@ export function explain(error: unknown): string {
   return WORDS[code] ?? FALLBACK;
 }
 
+/** For the middle of a sentence. It keeps the capitals in "ID papers". */
+export const inside = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
 const names = new Intl.DisplayNames("en", { type: "region" });
 export const countryName = (code: string) => names.of(code) ?? code;
 
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 export const weekName = (week: string) => `Week of ${shortDate.format(new Date(`${week}T00:00:00Z`))}`;
+
+const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" });
+const [dayPart, monthPart] = [part({ day: "numeric" }), part({ month: "short" })];
+/** The two lines on a small calendar leaf. */
+export const weekLeaf = (week: string, index: number) => {
+  const date = new Date(`${week}T00:00:00Z`);
+  return index < 2 ? { top: index ? "Last" : "This", main: "week" } : { top: monthPart.format(date), main: dayPart.format(date) };
+};

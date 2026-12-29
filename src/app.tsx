@@ -2,21 +2,24 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import type { AppConfig, Session } from "../shared/api";
 import type { RouteSummary } from "../shared/summary";
-import type { Api } from "./api";
+import { ApiError, type Api } from "./api";
 import { BoardView } from "./board";
+import { Home } from "./home";
 import { HowItWorks } from "./how-it-works";
-import { LoginBox } from "./login";
+import { Icon, Mark } from "./icons";
+import { LoginDialog, LoginPanel } from "./login";
 import { MyReports } from "./my-reports";
 import { ReportForm } from "./report-form";
 import { sampleRoutes } from "./sample";
 import { explain } from "./words";
 
-const VIEWS = { board: "Board", report: "Report", mine: "My reports", how: "How it works" } as const;
-type View = keyof typeof VIEWS;
+const PAGES = [["board", "Board"], ["report", "Add a report"], ["mine", "My reports"], ["how", "How it works"]] as const;
+const ICONS = { board: "board", report: "add", mine: "mine", how: "how" } as const;
+type View = "home" | keyof typeof ICONS;
 
 const viewInAddress = (): View => {
   const name = window.location.hash.slice(1);
-  return name in VIEWS ? (name as View) : "board";
+  return name in ICONS ? (name as View) : "home";
 };
 
 export function App({ api }: { api: Api }) {
@@ -25,9 +28,11 @@ export function App({ api }: { api: Api }) {
   const [session, setSession] = useState<Session>({ authenticated: false });
   const [routes, setRoutes] = useState<RouteSummary[] | null>(null);
   const [trouble, setTrouble] = useState("");
+  const [asking, setAsking] = useState(false);
+  const [welcome, setWelcome] = useState(false);
 
   useEffect(() => {
-    const follow = () => { setView(viewInAddress()); window.scrollTo(0, 0); };
+    const follow = () => { setView(viewInAddress()); setAsking(false); window.scrollTo(0, 0); };
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
   }, []);
@@ -40,53 +45,58 @@ export function App({ api }: { api: Api }) {
     void loadBoard();
   }, [api, loadBoard, loadSession]);
 
+  useEffect(() => {
+    if (!welcome) return;
+    const timer = setTimeout(() => setWelcome(false), 5_000);
+    return () => clearTimeout(timer);
+  }, [welcome]);
+
   // An empty board can't show what it is for, so it shows marked sample reports until the first real one.
   const sample = useMemo(() => sampleRoutes(Date.now()), []);
   const isSample = routes?.length === 0;
 
   /** Forget the old board at once, or it would still say "nobody has reported yet" for a moment. */
   const reloadBoard = () => { setRoutes(null); void loadBoard(); };
-
-  const login = <LoginBox config={config} onDone={loadSession} />;
+  async function loggedIn() {
+    const now = await api.session();
+    if (!now.authenticated) throw new ApiError("LOG_IN_FIRST");
+    setSession(now);
+    setAsking(false);
+    setWelcome(true);
+  }
+  const logIn = () => setAsking(true);
 
   return (
     <>
       <header>
-        <div className="bar">
-          <a className="brand" href="#board"><Arrow />nyampe</a>
-          <nav aria-label="Pages">
-            {Object.entries(VIEWS).map(([name, title]) => <a key={name} href={`#${name}`} aria-current={view === name ? "page" : undefined}>{title}</a>)}
-          </nav>
-        </div>
-        {view === "board" && (
-          <div className="intro">
-            <h1>Did the money arrive?</h1>
-            <p>What it really cost to turn USDC or XLM on Stellar into local money, and how long it took. Reported by people who did it. Nyampe never learns their wallet address.</p>
-            <a className="button" href="#report">Add a report</a>
-          </div>
-        )}
+        <a className="brand" href="#home" aria-label="Nyampe, front page"><Mark />nyampe</a>
+        <nav aria-label="Pages">
+          {PAGES.map(([name, title]) => <a key={name} href={`#${name}`} aria-current={view === name ? "page" : undefined}><Icon name={ICONS[name]} /><span>{title}</span></a>)}
+        </nav>
+        {session.authenticated
+          ? <a className="account in" href="#mine"><i aria-hidden="true" />Logged in</a>
+          : <button type="button" className="account" onClick={logIn}><Icon name="wallet" />Log in<span className="wider"> with wallet</span></button>}
       </header>
 
-      {config?.network === "Testnet" && <p className="notice">This copy runs on Stellar Testnet, where coins are free play money. Anyone can get a pass, so read the reports as a demo.</p>}
-
-      <main>
+      <main key={view} className={view}>
+        {config?.network === "Testnet" && <p className="notice">A demo on Stellar Testnet, where coins are free play money.</p>}
         {trouble && <p className="trouble" role="alert">{trouble}</p>}
+        {view === "home" && <Home routes={routes} sample={sample} loggedIn={session.authenticated} onLogIn={logIn} />}
         {view === "board" && routes && <BoardView routes={isSample ? sample : routes} sample={isSample} />}
-        {view === "board" && !routes && !trouble && <p role="status">Loading the board</p>}
-        {view === "report" && <ReportForm api={api} session={session} login={login} onAdded={reloadBoard} onSessionEnded={loadSession} />}
-        {view === "mine" && <MyReports api={api} session={session} login={login} onChanged={reloadBoard} onLoggedOut={loadSession} />}
+        {view === "board" && !routes && !trouble && <p className="loading" role="status"><span className="spin" aria-hidden="true" />Loading the board</p>}
+        {view === "report" && <ReportForm api={api} session={session} onLogIn={logIn} onAdded={reloadBoard} onSessionEnded={loadSession} />}
+        {view === "mine" && <MyReports api={api} session={session} login={<LoginPanel config={config} onDone={loggedIn} />} onChanged={reloadBoard} onLoggedOut={loadSession} />}
         {view === "how" && <HowItWorks />}
       </main>
 
       <footer>
         <p><b>Nyampe</b> is Indonesian for “arrived”. Reports are personal stories, not checked by anyone, and not financial advice.</p>
         <p>Login by <a href="https://veilpass.dev">VeilPass</a>. Nyampe is not run by Stellar, VeilPass or any place on the board.</p>
+        {config?.network === "Testnet" && <p>This copy runs on Stellar Testnet. Anyone can get a pass there, so read the reports as a demo.</p>}
       </footer>
+
+      <LoginDialog open={asking} config={config} onClose={() => setAsking(false)} onDone={loggedIn} />
+      <div className="toasts" role="status">{welcome && <p className="toast"><Icon name="arrived" />You’re logged in. Nyampe didn’t learn your wallet address.</p>}</div>
     </>
   );
-}
-
-/** The sign for arrivals: a coin and an arrow that points down to the ground. */
-function Arrow() {
-  return <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><circle cx="19" cy="19" r="14" /><path d="M27 27 46 46M47 25v22H25M4 60h56" fill="none" stroke="currentColor" strokeWidth="7" /></svg>;
 }

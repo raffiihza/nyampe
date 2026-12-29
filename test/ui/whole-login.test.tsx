@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
 
 import { startApp } from "../server/start-app";
-import { openPage } from "./page";
+import { openPage, pick } from "./page";
 
 const LOGIN_ORIGIN = "https://login-testnet.veilpass.dev";
 let site: Awaited<ReturnType<typeof startApp>>;
@@ -14,7 +14,7 @@ afterAll(() => site?.stop());
  */
 it("logs in, posts a report and finds it on the board", async () => {
   const page = openPage(`${site.origin}/#report`);
-  const { configure, render, screen, waitFor } = await import("@testing-library/react");
+  const { configure, fireEvent, render, screen, waitFor } = await import("@testing-library/react");
   // The first answers of a Worker that just started can take a while on a busy computer.
   configure({ asyncUtilTimeout: 20_000 });
   const { default: userEvent } = await import("@testing-library/user-event");
@@ -57,13 +57,15 @@ it("logs in, posts a report and finds it on the board", async () => {
   const user = userEvent.setup();
   render(<App api={api} />);
   await user.click(await screen.findByLabelText("Still waiting"));
-  await user.selectOptions(screen.getByLabelText("Cashed out through"), "person");
-  await user.selectOptions(screen.getByLabelText("Money arrives in"), "ID");
-  for (const answer of ["E-wallet", "Under $20"]) await user.click(screen.getByLabelText(answer));
-  await user.selectOptions(screen.getByLabelText("When"), (screen.getByRole("option", { name: "Last week" }) as HTMLOptionElement).value);
+  await pick(screen, user, "Cashed out through", "A person (P2P)");
+  await pick(screen, user, "Money arrives in", "Indonesia");
+  for (const answer of ["E-wallet", "Last week"]) await user.click(screen.getByLabelText(answer));
+  fireEvent.change(screen.getByRole("slider", { name: "How much, about" }), { target: { value: "1" } });
 
+  await user.click(screen.getByRole("button", { name: "Log in to post this" }));
   await waitFor(() => expect((screen.getByRole("button", { name: "Log in with VeilPass" }) as HTMLButtonElement).disabled).toBe(false));
   await user.click(screen.getByRole("button", { name: "Log in with VeilPass" }));
+  await screen.findByText(/You’re logged in/);
   await user.click(await screen.findByRole("button", { name: "Post this report" }));
   await screen.findByText("Your report is on the board");
   expect(opened[0]!.origin).toBe(LOGIN_ORIGIN);

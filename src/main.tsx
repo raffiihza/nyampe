@@ -1,4 +1,4 @@
-import "@fontsource-variable/overpass/index.css";
+import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "./style.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

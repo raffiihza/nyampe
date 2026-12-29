@@ -4,15 +4,21 @@ import type { MyReport, Session } from "../shared/api";
 import { PLACES } from "../shared/places";
 import type { Api } from "./api";
 import { ReportText } from "./board";
+import { CODE_LENGTH, CodeField } from "./controls/field";
+import { Icon } from "./icons";
 import { countryName, explain } from "./words";
 
 export function MyReports({ api, session, login, onChanged, onLoggedOut }: { api: Api; session: Session; login: ReactNode; onChanged: () => unknown; onLoggedOut: () => unknown }) {
   return (
-    <>
+    <div className="mine">
       <h1>My reports</h1>
-      {session.authenticated ? <Mine api={api} session={session} onChanged={onChanged} onLoggedOut={onLoggedOut} /> : login}
-      <WithReceipt api={api} onChanged={onChanged} />
-    </>
+      <div className="columns">
+        {session.authenticated
+          ? <Mine api={api} session={session} onChanged={onChanged} onLoggedOut={onLoggedOut} />
+          : <section className="card" aria-labelledby="mine-login"><h2 id="mine-login">Log in to see and remove your reports</h2>{login}</section>}
+        <WithReceipt api={api} onChanged={onChanged} />
+      </div>
+    </div>
   );
 }
 
@@ -33,46 +39,48 @@ function Mine({ api, session, onChanged, onLoggedOut }: { api: Api; session: Ext
   const logOut = () => run(async () => { await api.logOut(); void onLoggedOut(); });
 
   return (
-    <>
+    <div className="stack">
       {trouble && <p className="trouble" role="alert">{trouble}</p>}
-      {reports?.length === 0 && <p>You have no reports with this pass. <a href="#report">Add one</a>.</p>}
+      {reports?.length === 0 && <p className="card empty"><Icon name="mine" size={30} /><span>You have no reports with this pass. <a href="#report">Add one</a>.</span></p>}
       {!!reports?.length && (
-        <ul className="reports own">
+        <ul className="own">
           {reports.map(({ id, report }) => (
-            <li key={id}>
-              <b>{PLACES[report.place]} to {countryName(report.country)}</b>
-              <ReportText report={report} />
-              <button type="button" className="plain" onClick={() => removeOne(id)}>Remove</button>
+            <li key={id} className="card">
+              <b className="route">{PLACES[report.place]} to {countryName(report.country)}</b>
+              <div className="reports"><ReportText report={report} /></div>
+              <button type="button" className="plain danger" onClick={() => removeOne(id)}>Remove</button>
             </li>
           ))}
         </ul>
       )}
 
-      <h2>Everything Nyampe knows about you</h2>
-      <dl>
-        <div><dt>Your private ID</dt><dd><code>{session.privateId}</code> VeilPass made it for this site. Other sites get a different one.</dd></div>
-        <div><dt>Your reports</dt><dd>{reports ? `${reports.length}, each with the day you posted it.` : "Loading"}</dd></div>
-        <div><dt>Your login</dt><dd>Ends by itself on {new Date(session.expiresAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}.</dd></div>
-        <div><dt>Your wallet address and balance</dt><dd>Not known here. VeilPass saw them when you got your pass, and didn’t pass them on.</dd></div>
-      </dl>
-      <div className="actions">
-        <button type="button" className="button" onClick={logOut}>Log out</button>
-        {sure
-          ? <><button type="button" className="plain danger" onClick={removeAll}>Yes, remove all my reports and log out</button><button type="button" className="plain" onClick={() => setSure(false)}>Keep them</button></>
-          : <button type="button" className="plain" onClick={() => setSure(true)}>Remove everything</button>}
-      </div>
-    </>
+      <section className="card known" aria-labelledby="known-title">
+        <h2 id="known-title">Everything Nyampe knows about you</h2>
+        <dl>
+          <div><dt>Your private ID</dt><dd><code>{session.privateId}</code> VeilPass made it for this site. Other sites get a different one.</dd></div>
+          <div><dt>Your reports</dt><dd>{reports ? `${reports.length}, each with the day you posted it.` : "Loading"}</dd></div>
+          <div><dt>Your login</dt><dd>Ends by itself on {new Date(session.expiresAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}.</dd></div>
+          <div><dt>Your wallet address and balance</dt><dd>Not known here. VeilPass saw them when you got your pass, and didn’t pass them on.</dd></div>
+        </dl>
+        <div className="actions">
+          <button type="button" className="button quiet" onClick={logOut}>Log out</button>
+          {sure
+            ? <span className="sure"><button type="button" className="button warn" onClick={removeAll}>Yes, remove all my reports and log out</button><button type="button" className="plain" onClick={() => setSure(false)}>Keep them</button></span>
+            : <button type="button" className="plain danger" onClick={() => setSure(true)}>Remove everything</button>}
+        </div>
+      </section>
+    </div>
   );
 }
 
 function WithReceipt({ api, onChanged }: { api: Api; onChanged: () => unknown }) {
+  const [code, setCode] = useState("");
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
-  async function remove(event: FormEvent<HTMLFormElement>) {
+  async function remove(event: FormEvent) {
     event.preventDefault();
-    const form = event.currentTarget;
     try {
-      await api.removeWithReceipt(String(new FormData(form).get("receipt") ?? ""));
-      form.reset();
+      await api.removeWithReceipt(code);
+      setCode("");
       setMessage({ text: "That report is gone from the board.", ok: true });
       void onChanged();
     } catch (error) {
@@ -80,11 +88,11 @@ function WithReceipt({ api, onChanged }: { api: Api; onChanged: () => unknown })
     }
   }
   return (
-    <form className="with-receipt" onSubmit={remove}>
+    <form className="card with-receipt" onSubmit={remove}>
       <h2>Lost your pass?</h2>
-      <p>A new browser gets a new private ID, and Nyampe can’t tell that it’s you. The code you got after posting still works.</p>
-      <div className="pick"><label htmlFor="receipt">Code of the report</label><input id="receipt" name="receipt" autoComplete="off" spellCheck={false} placeholder="ABCD-EFGH-JKLM-NPQR" /></div>
-      <button className="plain">Remove that report</button>
+      <p>A new browser gets a new private ID, and Nyampe can’t tell that it’s you. The code you got after posting still works, without a login.</p>
+      <CodeField title="Code of the report" value={code} onChange={setCode} />
+      <button className="button quiet" disabled={code.replaceAll("-", "").length < CODE_LENGTH}>Remove that report</button>
       {message && <p className={message.ok ? "done" : "trouble"} role={message.ok ? "status" : "alert"}>{message.text}</p>}
     </form>
   );

@@ -26,9 +26,9 @@ Rewritten from VeilPass's code, and close to it in places:
 
 By Aztec, MIT licence. `scripts/prepare-verifier.mjs` takes its WebAssembly file out of the npm package at build time. The file goes into the deployed app and is not in this repository.
 
-## Overpass
+## Plus Jakarta Sans
 
-The typeface, SIL Open Font License 1.1, from `@fontsource-variable/overpass`.
+The typeface, SIL Open Font License 1.1, from `@fontsource-variable/plus-jakarta-sans`.
 
 ## Libraries
 
