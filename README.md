@@ -68,6 +68,7 @@ Good files to read first: `shared/report.ts`, then `worker/login-desk.ts`.
 ```bash
 npm test                # everything below, without a network
 npm run test:genuine    # one real proof with the real public setup, needs the network
+npm run test:live-gate  # reads VeilPass's gate from Stellar Testnet, needs the network
 ```
 
 `npm test` runs the Worker in `workerd`, the program that Cloudflare uses. It makes real zero-knowledge proofs and checks that good ones get in, and that forged, reused, expired and foreign ones don't. One test goes the whole way: the page, VeilPass's own SDK, the Worker, a posted report, the board. Two things are stand-ins, because tests should not need a wallet or a network: Stellar's server, and VeilPass's login window. The proofs use a setup made for the tests; [test/setup/README.md](test/setup/README.md) says why.

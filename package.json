@@ -16,7 +16,8 @@
     "test": "npm run prepare:verifier && node test/setup/make-test-setup.mjs && vite build && vitest run",
     "test:genuine": "npm run prepare:verifier && node test/genuine-proof.mjs",
     "deploy": "npm run build && wrangler deploy",
-    "watch:page": "vite build --watch"
+    "watch:page": "vite build --watch",
+    "test:live-gate": "node test/live-gate.mjs"
   },
   "dependencies": {
     "@fontsource-variable/overpass": "^6.0.1",
