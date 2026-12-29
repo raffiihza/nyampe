@@ -4,6 +4,8 @@
 
 Anyone can read the board. To post, you log in with [VeilPass](https://veilpass.dev), which gives a pass to wallets that hold at least 1 XLM. Nyampe learns that you have a valid pass, and not which wallet it came from.
 
+**Try it live: [nyampe.hackathon-62b.workers.dev](https://nyampe.hackathon-62b.workers.dev)**. It runs on Stellar Testnet, where coins are free play money.
+
 ## Why it needs a private login
 
 Every payment on Stellar is public. Whoever knows your address can see what you hold, what you were paid and when. A report like "I cashed out in Indonesia last week" next to an address would open all of that to scammers, employers and neighbours.

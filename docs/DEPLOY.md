@@ -47,7 +47,9 @@ The app is then at `https://nyampe.<your-subdomain>.workers.dev`. From then on, 
 
 ## Does it run on Cloudflare's free plan?
 
-It should. The free plan gives a Worker 10 ms of computing per request, and one proof check takes 20 to 30 ms (measured in `workerd`, the program that Cloudflare runs Workers in, but not yet on Cloudflare itself). So the check runs in a Durable Object, which the free plan includes. Cloudflare's [limits page](https://developers.cloudflare.com/durable-objects/platform/limits/) gives Durable Objects 30 seconds per request and names no lower number for the free plan. Its FAQ also says that they have "the same per invocation CPU limits as any Workers do", so only a real login on a free account settles it.
+It should. The free plan gives a Worker 10 ms of computing per request, and one proof check takes 20 to 30 ms (measured in `workerd`, the program that Cloudflare runs Workers in). So the check runs in a Durable Object, which the free plan includes. Cloudflare's [limits page](https://developers.cloudflare.com/durable-objects/platform/limits/) gives Durable Objects 30 seconds per request and names no lower number for the free plan. Its FAQ also says that they have "the same per invocation CPU limits as any Workers do".
+
+Real logins have gone through on the [live copy](https://nyampe.hackathon-62b.workers.dev), so the check works on Cloudflare's own servers. Many logins at once haven't been tried.
 
 If logins fail with "Worker exceeded resource limits" (error 1102) in the Worker's logs, the free limit applied after all. The Workers Paid plan would fix that.
 

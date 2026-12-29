@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Real cash-out reports from Stellar users. You log in with VeilPass, so the app never learns your wallet address.",
+  "homepage": "https://nyampe.hackathon-62b.workers.dev",
   "license": "MIT",
   "type": "module",
   "engines": {
