@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nyampe",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The page itself is plain files. Only /api runs code.
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+
+  "dev": { "port": 3000 },
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "LOGIN_DESK", "class_name": "LoginDesk" },
+      { "name": "REPORT_BOOK", "class_name": "ReportBook" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LoginDesk", "ReportBook"] }],
+
+  // VeilPass's public Testnet gate, "premium-holder": at least 1 XLM. None of these values is secret.
+  // For Mainnet, change all six. The Mainnet values are in docs/DEPLOY.md.
+  "vars": {
+    "STELLAR_NETWORK": "TESTNET",
+    "STELLAR_RPC_URL": "https://soroban-testnet.stellar.org",
+    "VEILPASS_LOGIN_ORIGIN": "https://login-testnet.veilpass.dev",
+    "VEILPASS_GATE_ID": "premium-holder",
+    "VEILPASS_CONTRACT_ID": "CBGNDYPG25DSITJO7Z3TS3NJKN3RNXVRIO765FKZJXPXLEFKH2N2TK5W",
+    "VEILPASS_SOURCE_ACCOUNT": "GDVP7QVOCQ4L4CDNXVWD53ATXGYDXTDOYVFPJ3UA5OTWJW7XGXSNFXRJ",
+    "SESSION_HOURS": "12"
+  },
+
+  // Keeps error lines for debugging. The code never logs proofs, private IDs or reports.
+  "observability": { "enabled": true }
+}

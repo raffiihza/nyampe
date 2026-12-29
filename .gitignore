@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+worker/proof/generated/
+test/setup/generated/
+.env*
+.dev.vars*
+*.log
+.DS_Store
+*.cpuprofile

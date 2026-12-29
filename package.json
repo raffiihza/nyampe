@@ -1,0 +1,56 @@
+{
+  "name": "nyampe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real cash-out reports from Stellar users. You log in with VeilPass, so the app never learns your wallet address.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "prepare:verifier": "node scripts/prepare-verifier.mjs",
+    "dev": "npm run prepare:verifier && vite build && wrangler dev",
+    "typecheck": "tsc -p . && tsc -p worker",
+    "build": "npm run prepare:verifier && npm run typecheck && vite build",
+    "test": "npm run prepare:verifier && node test/setup/make-test-setup.mjs && vite build && vitest run",
+    "test:genuine": "npm run prepare:verifier && node test/genuine-proof.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "watch:page": "vite build --watch"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.1",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@veilpass/sdk": "^0.5.0",
+    "@veilpass/server": "^0.5.0",
+    "@veilpass/shared": "^0.5.0",
+    "hono": "^5.0.6",
+    "msgpackr": "^2.1.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@aztec/bb.js": "5.0.0-nightly.20260522",
+    "@cloudflare/workers-types": "^5.20261225.1",
+    "@noble/curves": "^2.5.2",
+    "@noir-lang/noir_js": "1.0.0-beta.22",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  }
+}
