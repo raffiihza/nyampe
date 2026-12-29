@@ -1,0 +1,14 @@
+{
+  // Only for the tests. The app itself uses ../../wrangler.jsonc.
+  "name": "nyampe-test",
+  "main": "worker-under-test.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      { "name": "LOGIN_DESK", "class_name": "LoginDesk" },
+      { "name": "REPORT_BOOK", "class_name": "ReportBook" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LoginDesk", "ReportBook"] }]
+}
