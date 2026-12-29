@@ -133,7 +133,7 @@ it("offers the wallet login on every page, and says so once someone is in", asyn
 it("explains the app on the front page and works out what would be left", async () => {
   open("home", fakeApi());
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("See what cashing out from Stellar really costs");
-  await screen.findByText("about $97.5");
+  await screen.findByText("about $97.50");
   expect(screen.queryByText("Sample data.")).toBeNull();
   slide("Amount you want to cash out", 11);
   expect(screen.getByText("about $975")).toBeTruthy();

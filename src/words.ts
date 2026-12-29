@@ -40,6 +40,13 @@ export const inside = (text: string) => text.charAt(0).toLowerCase() + text.slic
 const names = new Intl.DisplayNames("en", { type: "region" });
 export const countryName = (code: string) => names.of(code) ?? code;
 
+/** "to Indonesia", but "to the Philippines". */
+export function toCountry(code: string) {
+  const name = countryName(code);
+  const needsThe = /^(Bahamas|Central African|Comoros|Dominican Republic|Gambia|Isle of|Maldives|Netherlands|Philippines|Seychelles|United)|Islands$/.test(name);
+  return needsThe ? `to the ${name}` : `to ${name}`;
+}
+
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 export const weekName = (week: string) => `Week of ${shortDate.format(new Date(`${week}T00:00:00Z`))}`;
 

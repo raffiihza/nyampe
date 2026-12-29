@@ -6,7 +6,7 @@ import { MIN_PASSES, type RouteSummary } from "../shared/summary";
 import { Picker } from "./controls/picker";
 import { vars } from "./controls/style";
 import { Icon } from "./icons";
-import { countryName, inside, weekName } from "./words";
+import { countryName, inside, toCountry, weekName } from "./words";
 
 const TIME_KEYS = Object.keys(TIMES) as (keyof typeof TIMES)[];
 
@@ -39,7 +39,7 @@ function Row({ route, sample, index }: { route: RouteSummary; sample: boolean; i
   return (
     <article className="row" data-open={open || undefined} style={vars({ "--turn": index })}>
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span className="where"><b>{PLACES[route.place]}</b><span>to {countryName(route.country)}</span>{sample && <em>Sample</em>}</span>
+        <span className="where"><b>{PLACES[route.place]}</b><span>{toCountry(route.country)}</span>{sample && <em>Sample</em>}</span>
         <span className="figure"><span>Typical cost</span>{route.typicalCost === null ? tooFew : <b>{route.typicalCost}%</b>}<CostBar percent={route.typicalCost} /></span>
         <span className="figure"><span>Typical time</span>{route.typicalTime === null ? tooFew : <b>{TIMES[route.typicalTime]}</b>}<i className="meter" aria-hidden="true">{TIME_KEYS.map((key, at) => <i key={key} data-on={(time >= 0 && at <= time) || undefined} />)}</i></span>
         <span className="figure"><span>Arrived</span><b>{route.arrived} of {route.passes}</b><Arrivals arrived={route.arrived} all={route.passes} /></span>

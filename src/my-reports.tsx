@@ -6,7 +6,7 @@ import type { Api } from "./api";
 import { ReportText } from "./board";
 import { CODE_LENGTH, CodeField } from "./controls/field";
 import { Icon } from "./icons";
-import { countryName, explain } from "./words";
+import { explain, toCountry } from "./words";
 
 export function MyReports({ api, session, login, onChanged, onLoggedOut }: { api: Api; session: Session; login: ReactNode; onChanged: () => unknown; onLoggedOut: () => unknown }) {
   return (
@@ -46,7 +46,7 @@ function Mine({ api, session, onChanged, onLoggedOut }: { api: Api; session: Ext
         <ul className="own">
           {reports.map(({ id, report }) => (
             <li key={id} className="card">
-              <b className="route">{PLACES[report.place]} to {countryName(report.country)}</b>
+              <b className="route">{PLACES[report.place]} {toCountry(report.country)}</b>
               <div className="reports"><ReportText report={report} /></div>
               <button type="button" className="plain danger" onClick={() => removeOne(id)}>Remove</button>
             </li>

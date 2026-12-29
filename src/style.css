@@ -72,7 +72,7 @@ button, a, label, .stop-names span, [role="option"] { -webkit-tap-highlight-colo
 .badge[data-tone="failed"] { background: var(--bad-pale); color: var(--bad); }
 
 /* Top of the page. The wallet login is always in the corner. */
-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 12px max(var(--gutter), calc((100vw - var(--wide)) / 2)); background: var(--paper); }
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 12px max(var(--gutter), calc((100% - var(--wide)) / 2)); background: var(--paper); }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
 .mark { display: block; transition: transform 0.5s var(--ease); }
 .brand:hover .mark { transform: rotate(-6deg) translateY(-1px); }
@@ -93,10 +93,10 @@ main > .trouble { margin-block: 20px; padding-block: 14px; }
 .loading { display: flex; align-items: center; gap: 12px; color: var(--soft); }
 
 /* Front page */
-.home > section:not(.hero) { padding: clamp(48px, 7vw, 92px) max(var(--gutter), calc((100vw - var(--wide)) / 2)); }
+.home > section:not(.hero) { padding: clamp(48px, 7vw, 92px) max(var(--gutter), calc((100% - var(--wide)) / 2)); }
 .home h2 + p { margin-top: 12px; }
 .hero { background: linear-gradient(var(--paper), #fdeee2 45%, #fbdcc6); overflow: hidden; }
-.words { display: grid; gap: 18px 56px; padding: clamp(22px, 5vw, 64px) max(var(--gutter), calc((100vw - var(--wide)) / 2)) clamp(8px, 2vw, 24px); animation: rise 0.6s var(--ease); }
+.words { display: grid; gap: 18px 56px; padding: clamp(22px, 5vw, 64px) max(var(--gutter), calc((100% - var(--wide)) / 2)) clamp(8px, 2vw, 24px); animation: rise 0.6s var(--ease); }
 .words > div { display: grid; gap: 18px; }
 .words p:not(.small) { font-size: 1.0625rem; }
 
@@ -118,7 +118,7 @@ main > .trouble { margin-block: 20px; padding-block: 14px; }
 .drop.two { left: 58%; animation-delay: 0.7s; }
 .leaving { animation: leave 13s var(--ease) infinite; }
 .landed { transform-origin: 110px 142px; animation: land 13s var(--ease) infinite; }
-.journey { position: relative; margin-top: -2px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 12px max(var(--gutter), calc((100vw - var(--wide)) / 2)) 22px; background: var(--water); }
+.journey { position: relative; margin-top: -2px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 12px max(var(--gutter), calc((100% - var(--wide)) / 2)) 22px; background: var(--water); }
 .journey div { position: relative; padding-top: 12px; }
 .journey div::before { content: ""; position: absolute; top: 0; left: 0; width: min(100%, 64px); height: 4px; border-radius: 4px; background: #fff; opacity: 0.35; animation: lit 13s infinite; }
 .journey div:nth-child(2)::before { animation-name: lit-two; }
@@ -442,7 +442,7 @@ aside { display: grid; gap: 14px; }
 .limits dl { display: grid; gap: 22px 40px; }
 .limits dd { margin-top: 4px; max-width: 60ch; color: var(--soft); }
 
-footer { display: grid; gap: 8px; padding: 34px max(var(--gutter), calc((100vw - var(--wide)) / 2)) 40px; background: var(--shallow); font-size: 0.9375rem; }
+footer { display: grid; gap: 8px; padding: 34px max(var(--gutter), calc((100% - var(--wide)) / 2)) 40px; background: var(--shallow); font-size: 0.9375rem; }
 footer p { max-width: 80ch; }
 
 @media (min-width: 620px) {

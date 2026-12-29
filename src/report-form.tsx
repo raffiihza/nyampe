@@ -12,7 +12,7 @@ import { PercentSlider, StopSlider } from "./controls/slider";
 import { vars } from "./controls/style";
 import { costPercent, readNumber } from "./cost";
 import { Icon } from "./icons";
-import { countryName, explain, inside, weekLeaf, weekName } from "./words";
+import { countryName, explain, inside, toCountry, weekLeaf, weekName } from "./words";
 
 const COUNTRY_OPTIONS = COUNTRIES.map((code) => [code, countryName(code)] as const).sort((a, b) => a[1].localeCompare(b[1]));
 const PLACE_OPTIONS = Object.entries(PLACES);
@@ -158,7 +158,7 @@ function Preview({ answers, answered, all }: { answers: Answers; answered: numbe
     <section className="preview-card" aria-label="What everyone will see">
       <p className="preview-head"><b>What everyone will see</b><span>{answered} of {all} answered</span></p>
       <i className="progress" aria-hidden="true"><i style={vars({ "--at": answered / all })} /></i>
-      <p className="route">{place ? <b>{PLACES[place as keyof typeof PLACES]}</b> : gap("long")}<span>to {country ? countryName(country) : gap("mid")}</span></p>
+      <p className="route">{place ? <b>{PLACES[place as keyof typeof PLACES]}</b> : gap("long")}<span>{country ? toCountry(country) : <>to {gap("mid")}</>}</span></p>
       <ul>
         <li data-tone={outcome}><i className="badge" data-tone={outcome}><Icon name={outcome} size={18} /></i><b>{OUTCOMES[outcome]}</b></li>
         {outcome === "arrived" && <li>{time ? TIMES[time] : gap("mid")}</li>}
