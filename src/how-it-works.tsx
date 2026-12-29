@@ -31,7 +31,7 @@ export function HowItWorks() {
       </div>
 
       <div className="walk">
-        <div className="show">
+        <div className="player">
           <div className="stage" aria-hidden="true">
             <div className="actors">
               {([["veilpass", "shield", "VeilPass"], ["you", "ewallet", "Your browser"], ["nyampe", "board", "Nyampe"]] as const).map(([name, icon, title]) => (
@@ -41,7 +41,7 @@ export function HowItWorks() {
             <i className="line" />
             <b key={at} className="parcel" style={vars({ "--from": SPOTS[step.from], "--to": SPOTS[step.to] })}>{step.carries}</b>
           </div>
-          <div className="now">
+          <div className="told-now">
             <p aria-live="polite"><b>{at + 1} of {STEPS.length}</b> {step.who}</p>
             <button type="button" className="button" onClick={() => setAt((at + 1) % STEPS.length)}>{at === STEPS.length - 1 ? "Start again" : "Next step"}<Icon name="arrow" size={20} /></button>
           </div>

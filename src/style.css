@@ -59,7 +59,7 @@ button, a, label, .stop-names span, [role="option"] { -webkit-tap-highlight-colo
 .round:hover { background: var(--shallow); }
 .more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; }
 .more .icon { transition: transform 0.25s var(--ease); }
-.more:hover .icon, .now .button:hover .icon { transform: translateX(4px); }
+.more:hover .icon, .told-now .button:hover .icon { transform: translateX(4px); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .spin { width: 20px; height: 20px; flex: none; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: turn 0.9s linear infinite; }
 .trouble { padding: 13px 16px; border-radius: 14px; background: var(--bad-pale); color: #7c2f29; font-weight: 500; animation: rise 0.35s var(--ease); }
@@ -419,11 +419,11 @@ aside { display: grid; gap: 14px; }
 .how-head { display: grid; gap: 14px; }
 .how-head p { font-size: 1.0625rem; }
 .walk { display: grid; gap: 20px; }
-.show { align-self: start; border-radius: 26px; background: var(--card); box-shadow: var(--lift); overflow: hidden; }
-.now { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 16px 16px 22px; line-height: 1.4; }
-.now b { display: block; color: var(--teal); font-size: 0.9375rem; }
-.now .button { flex: none; }
-.now .icon { transition: transform 0.25s var(--ease); }
+.player { align-self: start; border-radius: 26px; background: var(--card); box-shadow: var(--lift); overflow: hidden; }
+.told-now { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 16px 16px 22px; line-height: 1.4; }
+.told-now b { display: block; color: var(--teal); font-size: 0.9375rem; }
+.told-now .button { flex: none; }
+.told-now .icon { transition: transform 0.25s var(--ease); }
 .stage { position: relative; padding: 34px 8px 78px; background: linear-gradient(#fdeee2, #fbe0cd 52%, #cfe4df 52%, #b4d6d0); overflow: hidden; }
 .actors { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .actors span { display: grid; justify-items: center; gap: 10px; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; text-align: center; }
@@ -456,7 +456,7 @@ footer p { max-width: 80ch; }
   .compare, .hidden-wallet { grid-template-columns: 1fr 1.05fr; align-items: center; }
   .join ol, .limits dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .walk { grid-template-columns: 1.1fr 1fr; gap: 24px 48px; }
-  .show { position: sticky; top: 92px; }
+  .player { position: sticky; top: 92px; }
   .columns { grid-template-columns: 1.35fr 1fr; }
   form.report { grid-template-columns: minmax(0, 1fr) 340px; }
   .form-head { grid-column: 1 / -1; }
