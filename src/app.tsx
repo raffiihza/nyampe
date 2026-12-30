@@ -78,7 +78,7 @@ export function App({ api }: { api: Api }) {
           : <button type="button" className="account" onClick={logIn}><Icon name="wallet" /><span>Log in<span className="wider"> with wallet</span></span></button>}
       </header>
 
-      <main key={view} className={view}>
+      <main key={view}>
         {(!config || config.network === "Testnet") && <p className="notice" data-ready={config ? true : undefined}>{config ? "Testnet demo. Coins here are free play money." : "\u00a0"}</p>}
         {trouble && <p className="trouble" role="alert">{trouble}</p>}
         {view === "home" && <Home routes={routes} sample={sample} loggedIn={session.authenticated} onLogIn={logIn} />}
