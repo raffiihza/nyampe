@@ -6,7 +6,7 @@ import { summarize } from "../../shared/summary";
 import { ApiError } from "../../src/api";
 import { costPercent, readNumber } from "../../src/cost";
 import { sampleRoutes } from "../../src/sample";
-import { explain } from "../../src/words";
+import { explain, shortId } from "../../src/words";
 
 const NOW = Date.parse("2026-12-29T04:00:00Z");
 const arrived: Report = { place: "reku", country: "ID", asset: "XLM", payout: "bank", amount: "from20", week: "2026-12-28", notes: [], outcome: "arrived", costPercent: 2, time: "sameDay" };
@@ -64,6 +64,13 @@ describe("the page's words", () => {
     const elsewhere = ["WALLET_NOT_FOUND", "WRONG_NETWORK", "USER_REJECTED", "NOT_ELIGIBLE", "ASSET_TRUSTLINE_REQUIRED", "ASSET_CLAIMED", "SERVICE_UNAVAILABLE"];
     const fallback = explain(new Error("anything"));
     for (const code of VEILPASS_ERROR_CODES) if (!elsewhere.includes(code)) expect(explain(new ApiError(code)), code).not.toBe(fallback);
+  });
+});
+
+describe("the VeilPass ID", () => {
+  it("shortens a site-scoped ID to its first and last four characters", () => {
+    expect(shortId("7c1e" + "0".repeat(56) + "09ab")).toBe("7c1e…09ab");
+    expect(shortId("abcd")).toBe("abcd");
   });
 });
 

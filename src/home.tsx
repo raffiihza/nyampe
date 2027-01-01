@@ -3,7 +3,6 @@ import { useState } from "react";
 import type { RouteSummary } from "../shared/summary";
 import { PLACES } from "../shared/places";
 import { MIN_PASSES } from "../shared/summary";
-import { Segments } from "./controls/choices";
 import { AmountSlider } from "./controls/slider";
 import { vars } from "./controls/style";
 import { Icon } from "./icons";
@@ -32,7 +31,6 @@ export function Home({ routes, sample, loggedIn, onLogIn }: { routes: RouteSumma
       </section>
 
       <Compare routes={routes} sample={sample} />
-      <Hidden />
 
       <section className="join" aria-labelledby="join-title">
         <h2 id="join-title">Cashed out before? Add yours in three steps</h2>
@@ -88,34 +86,6 @@ function Compare({ routes, sample }: { routes: RouteSummary[] | null; sample: Ro
         </ul>
         {isSample && <p className="sample"><b>Sample data.</b> These numbers are made up to show how it works. Real ones appear once a way out has {MIN_PASSES} arrivals.</p>}
         <a className="more" href="#board">Open the whole board <Icon name="arrow" size={18} /></a>
-      </div>
-    </section>
-  );
-}
-
-const SIDES = { open: "With your address", hidden: "With VeilPass" } as const;
-const FACTS = {
-  open: [["Address", "GD4K…7QWE"], ["Balance", "1,240 USDC"], ["Tuesday", "sent 100 USDC"], ["1 December", "got 800 USDC"]],
-  hidden: [["Holds a valid pass", "yes"], ["ID, for this site only", "7c1e…09ab"], ["Address", "not given"], ["Balance", "not given"]],
-} as const;
-
-/** Why the login is there: the same person, posting with an address and posting with a pass. */
-function Hidden() {
-  const [side, setSide] = useState<keyof typeof SIDES>("open");
-  return (
-    <section className="hidden-wallet" aria-labelledby="hidden-title">
-      <div>
-        <h2 id="hidden-title">Your wallet stays out of it</h2>
-        <p>Every payment on Stellar is public. Anyone who knows your address can look up your balance and what you were paid. One honest report under your address would open all of that.</p>
-        <p>So you log in with a <a href="https://veilpass.dev">VeilPass</a> pass instead. VeilPass sees your wallet once, to check it. Nyampe never does.</p>
-      </div>
-      <div className="lookup">
-        <Segments title="How you post" name="side" options={SIDES} value={side} onChange={setSide} />
-        <div className="wallet-card" data-side={side} aria-live="polite">
-          <p><Icon name={side === "open" ? "eye" : "shield"} />{side === "open" ? "What every reader could look up" : "What Nyampe knows"}</p>
-          <dl key={side}>{FACTS[side].map(([name, fact]) => <div key={name}><dt>{name}</dt><dd>{fact}</dd></div>)}</dl>
-          <small>An example, not a real wallet.</small>
-        </div>
       </div>
     </section>
   );

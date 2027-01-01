@@ -2,6 +2,7 @@ import { VeilPass } from "@veilpass/sdk";
 import { useEffect, useRef, useState } from "react";
 
 import type { AppConfig } from "../shared/api";
+import { Hint } from "./hint";
 import { Icon } from "./icons";
 import { explain } from "./words";
 
@@ -42,9 +43,12 @@ export function LoginPanel({ config, onDone }: { config: AppConfig | null; onDon
           </li>
         ))}
       </ol>
-      <button type="button" className="button wide" disabled={!config || step !== "idle"} aria-busy={step !== "idle"} onClick={logIn}>
-        {step === "idle" ? <Icon name="wallet" /> : <span className="spin" aria-hidden="true" />}{label}
-      </button>
+      <div className="login-go">
+        <button type="button" className="button wide" disabled={!config || step !== "idle"} aria-busy={step !== "idle"} onClick={logIn}>
+          {step === "idle" ? <Icon name="wallet" /> : <span className="spin" aria-hidden="true" />}{label}
+        </button>
+        <Hint />
+      </div>
       {trouble && <p className="trouble" role="alert">{trouble}</p>}
       <p className="keeps"><Icon name="shield" size={20} /><span>Nyampe never gets your wallet address or balance. VeilPass saw them once, when it gave you the pass.</span></p>
       {config && (

@@ -59,6 +59,9 @@ export function toCountry(code: string) {
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 export const weekName = (week: string) => `Week of ${shortDate.format(new Date(`${week}T00:00:00Z`))}`;
 
+/** The site-scoped VeilPass ID, shortened the way the rest of the page shortens long values. */
+export const shortId = (id: string) => (id.length > 8 ? `${id.slice(0, 4)}…${id.slice(-4)}` : id);
+
 const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" });
 const [dayPart, monthPart] = [part({ day: "numeric" }), part({ month: "short" })];
 /** The two lines on a small calendar leaf. */

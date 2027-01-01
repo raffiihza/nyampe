@@ -5,13 +5,14 @@ import type { RouteSummary } from "../shared/summary";
 import { ApiError, type Api } from "./api";
 import { BoardView } from "./board";
 import { Home } from "./home";
+import { Hint } from "./hint";
 import { HowItWorks } from "./how-it-works";
 import { Icon, Mark } from "./icons";
 import { LoginDialog, LoginPanel } from "./login";
 import { MyReports } from "./my-reports";
 import { ReportForm } from "./report-form";
 import { sampleRoutes } from "./sample";
-import { explain } from "./words";
+import { explain, shortId } from "./words";
 
 const PAGES = [["board", "Board"], ["report", "Add a report"], ["mine", "My reports"], ["how", "How it works"]] as const;
 const ICONS = { board: "board", report: "add", mine: "mine", how: "how" } as const;
@@ -73,9 +74,12 @@ export function App({ api }: { api: Api }) {
         <nav aria-label="Pages">
           {PAGES.map(([name, title]) => <a key={name} href={`#${name}`} aria-current={view === name ? "page" : undefined}><Icon name={ICONS[name]} /><span>{title}</span></a>)}
         </nav>
-        {session.authenticated
-          ? <a className="account in" href="#mine"><i aria-hidden="true" />Logged in</a>
-          : <button type="button" className="account" onClick={logIn}><Icon name="wallet" /><span>Log in<span className="wider"> with wallet</span></span></button>}
+        <div className="who">
+          <Hint />
+          {session.authenticated
+            ? <a className="account in" href="#mine" title={session.privateId} aria-label={`Your VeilPass ID ${shortId(session.privateId)}`}><i aria-hidden="true" /><code>{shortId(session.privateId)}</code></a>
+            : <button type="button" className="account" onClick={logIn}><Icon name="wallet" /><span>Log in<span className="wider"> with wallet</span></span></button>}
+        </div>
       </header>
 
       <main key={view}>

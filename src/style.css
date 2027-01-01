@@ -81,10 +81,17 @@ nav a { position: relative; display: flex; align-items: center; min-height: 44px
 nav a .icon { display: none; }
 nav a:hover { color: var(--ink); background: var(--mist); }
 nav a[aria-current] { color: var(--teal-deep); background: var(--shallow); }
-.account { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; margin-left: auto; padding: 10px 20px 10px 16px; border: 0; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.2s, box-shadow 0.25s, transform 0.25s var(--ease); }
+.who { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.account { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 10px 20px 10px 16px; border: 0; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.2s, box-shadow 0.25s, transform 0.25s var(--ease); }
 .account:hover { background: var(--teal-deep); box-shadow: 0 6px 18px rgb(43 107 110 / 0.24); }
 .account.in { background: var(--good-pale); color: #1f5a42; animation: pop 0.5s var(--ease); }
 .account.in i { width: 10px; height: 10px; border-radius: 50%; background: var(--good); }
+.account.in code { font: inherit; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.hint { position: relative; display: inline-flex; }
+.hint-btn { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: none; color: var(--soft); cursor: pointer; }
+.hint-btn:hover, .hint[data-open] .hint-btn, .hint:focus-within .hint-btn { background: var(--mist); color: var(--ink); }
+.hint-text { position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: min(260px, calc(100vw - 36px)); padding: 10px 12px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 0.8125rem; font-weight: 500; line-height: 1.4; text-align: left; box-shadow: 0 10px 28px rgb(31 58 60 / 0.22); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; pointer-events: none; }
+.hint:hover .hint-text, .hint:focus-within .hint-text, .hint[data-open] .hint-text { opacity: 1; visibility: visible; transform: none; }
 .notice { max-width: none; padding: 7px var(--gutter); background: var(--sand); color: #5f3a22; font-size: 0.875rem; line-height: 1.4; text-align: center; transition: background-color 0.3s; }
 .notice:not([data-ready]) { background: none; }
 
@@ -149,22 +156,6 @@ main > .trouble { margin-block: 20px; padding-block: 14px; }
 .flow i { flex: 1; border-radius: 12px 3px 3px 12px; background: var(--water); }
 .flow u { width: max(5px, calc(var(--lost) * 100%)); border-radius: 3px 12px 12px 3px; background: #e58d5f; transition: width 0.4s var(--ease); }
 .ways .more { justify-self: start; }
-
-.hidden-wallet { display: grid; gap: 30px 64px; background: var(--mist); }
-.hidden-wallet > div:first-child { display: grid; gap: 14px; align-content: center; }
-.hidden-wallet h2 + p { margin-top: 0; }
-.lookup { display: grid; gap: 16px; }
-.wallet-card { position: relative; display: grid; gap: 14px; padding: clamp(18px, 3vw, 28px); border-radius: 24px; background: var(--card); box-shadow: var(--lift); overflow: hidden; }
-.wallet-card::after { content: ""; position: absolute; inset: 0; background: var(--teal); transform: scaleX(0); transform-origin: left; pointer-events: none; }
-.wallet-card[data-side="hidden"]::after { animation: veil 0.7s var(--ease); }
-.wallet-card > p { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--clay); }
-.wallet-card[data-side="hidden"] > p { color: var(--good); }
-.wallet-card dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 11px 0; border-top: 1px solid var(--mist); animation: rise 0.45s var(--ease) backwards; }
-.wallet-card dl div:nth-child(2) { animation-delay: 0.06s; }
-.wallet-card dl div:nth-child(3) { animation-delay: 0.12s; }
-.wallet-card dl div:nth-child(4) { animation-delay: 0.18s; }
-.wallet-card dt { font-weight: 450; color: var(--soft); }
-.wallet-card dd { font-weight: 600; }
 
 .join { display: grid; gap: 28px; }
 .join ol { display: grid; gap: 14px 24px; counter-reset: step; }
@@ -394,6 +385,9 @@ aside { display: grid; gap: 14px; }
 
 /* Login */
 .login { display: grid; gap: 18px; }
+.login-go { display: flex; align-items: center; gap: 8px; }
+.login-go .button { flex: 1; }
+.login-go .hint-text { right: 0; left: auto; }
 .login ol { display: grid; gap: 6px; }
 .login li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 8px; border-radius: 16px; transition: background-color 0.3s; }
 .login li i { grid-row: 1 / span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--shallow); color: var(--teal-deep); font-style: normal; font-weight: 650; transition: background-color 0.3s, color 0.3s; }
@@ -455,7 +449,7 @@ footer p { max-width: 80ch; }
 }
 @media (min-width: 900px) {
   .words { grid-template-columns: 1.05fr 1fr; align-items: center; }
-  .compare, .hidden-wallet { grid-template-columns: 1fr 1.05fr; align-items: center; }
+  .compare { grid-template-columns: 1fr 1.05fr; align-items: center; }
   .join ol, .limits dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .walk { grid-template-columns: 1.1fr 1fr; gap: 24px 48px; }
   .player { position: sticky; top: 92px; }
@@ -469,6 +463,8 @@ footer p { max-width: 80ch; }
   :root { --tabs: calc(66px + env(safe-area-inset-bottom, 0px)); }
   html { scroll-padding: 84px 0 90px; }
   header { gap: 12px; padding-block: 9px; }
+  /* Keep the VeilPass note on screen: the info button sits left of Log in, so a right-aligned tip would run off a phone. */
+  header .hint-text { position: fixed; top: 64px; right: var(--gutter); left: auto; width: min(260px, calc(100vw - 2 * var(--gutter))); }
   nav { position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)); background: var(--card); box-shadow: 0 -4px 24px rgb(31 58 60 / 0.09), 0 16px 0 var(--card); }
   nav a { flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; padding: 5px 2px; font-size: 0.8125rem; line-height: 1.2; text-align: center; }
   nav a .icon { display: block; }
@@ -516,7 +512,6 @@ footer p { max-width: 80ch; }
 @keyframes draw { from { stroke-dashoffset: 24; } }
 @keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(14px); } }
 @keyframes tick { from { opacity: 0.4; transform: translateY(6px); } }
-@keyframes veil { 0% { transform: scaleX(0); } 45% { transform: scaleX(1); transform-origin: left; } 46% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
 @keyframes carry { from { left: calc(16.66% + var(--from) * 33.33%); opacity: 0; } 25% { opacity: 1; } }
 @keyframes swell { to { transform: translateX(-25%); } }
 @keyframes bob { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.8deg) translateY(3px); } }

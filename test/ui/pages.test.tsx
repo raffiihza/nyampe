@@ -133,7 +133,8 @@ it("offers the wallet login on every page, and says so once someone is in", asyn
     cleanup();
   }
   open("home", fakeApi({ session: async () => loggedIn }));
-  expect(await screen.findByRole("link", { name: "Logged in" })).toBeTruthy();
+  expect(await screen.findByRole("link", { name: "Your VeilPass ID abab…abab" })).toBeTruthy();
+  expect(screen.getByText("abab…abab")).toBeTruthy();
   expect(screen.queryByRole("button", { name: /^Log in/ })).toBeNull();
 });
 
@@ -145,8 +146,10 @@ it("explains the app on the front page and works out what would be left", async 
   slide("Amount you want to cash out", 11);
   expect(screen.getByText("about $975")).toBeTruthy();
   expect(screen.getByRole("slider", { name: "Amount you want to cash out" }).getAttribute("aria-valuetext")).toBe("$1,000");
-  await user.click(screen.getByLabelText("With VeilPass"));
-  expect(screen.getByText("What Nyampe knows")).toBeTruthy();
+  expect(screen.queryByRole("heading", { name: "Your wallet stays out of it" })).toBeNull();
+  expect(screen.queryByText("What Nyampe knows")).toBeNull();
+  await user.click(within(screen.getByRole("banner")).getByRole("button", { name: "About VeilPass" }));
+  expect(within(screen.getByRole("banner")).getByRole("tooltip").textContent).toMatch(/never sees your wallet address or balance/);
 });
 
 it("marks the numbers on the front page as samples while there are no real ones", async () => {

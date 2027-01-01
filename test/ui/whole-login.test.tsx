@@ -66,6 +66,9 @@ it("logs in, posts a report and finds it on the board", async () => {
   await waitFor(() => expect((screen.getByRole("button", { name: "Log in with VeilPass" }) as HTMLButtonElement).disabled).toBe(false));
   await user.click(screen.getByRole("button", { name: "Log in with VeilPass" }));
   await screen.findByText(/You’re logged in/);
+  const session = await (await fetch("/api/session")).json() as { authenticated: true; privateId: string };
+  const shown = `${session.privateId.slice(0, 4)}…${session.privateId.slice(-4)}`;
+  expect(screen.getByRole("link", { name: `Your VeilPass ID ${shown}` })).toBeTruthy();
   await user.click(await screen.findByRole("button", { name: "Post this report" }));
   await screen.findByText("Your report is on the board");
   expect(opened[0]!.origin).toBe(LOGIN_ORIGIN);
